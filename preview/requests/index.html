@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Owned games · The Davenport Table</title>
+<meta name="description" content="Public BoardGameGeek collections owned by Shea and Grease. Asking for a game is separate from adding it to the shelf."/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="stylesheet" href="/davenport-table/preview/_next/static/chunks/3f92k8hgoqp7a.css"/>
+<link rel="stylesheet" href="/davenport-table/preview/shelf-cards.css"/>
+<link rel="icon" href="/davenport-table/preview/icon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="/davenport-table/preview/site-theme.css"/><link rel="stylesheet" href="/davenport-table/preview/site-motion.css"/><link rel="apple-touch-icon" sizes="180x180" href="/davenport-table/preview/icons/apple-touch-icon.png">
+<link rel="manifest" href="/davenport-table/preview/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Davenport">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b5f5a">
+<link rel="stylesheet" href="/davenport-table/preview/v2/site-v2.css"/><script src="/davenport-table/preview/v2/site-v2.js" defer></script></head>
+<body class="dt-shelf-page">
+<header class="site-header">
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar">
+<a class="wordmark" href="/davenport-table/preview/">The Davenport Table<small>Jan 14–18, 2027</small></a>
+<nav class="desk-nav" aria-label="Primary"><ul>
+<li><a href="/davenport-table/preview/">House</a></li>
+<li><a href="/davenport-table/preview/people/">Peeps</a></li>
+<li><a href="/davenport-table/preview/rooms/">Rooms</a></li>
+<li><a href="/davenport-table/preview/games/">Games</a></li>
+<li><a href="/davenport-table/preview/requests/" aria-current="page">Requests</a></li>
+<li><a href="/davenport-table/preview/eats/">Eats</a></li>
+<li><a href="/davenport-table/preview/practical/">Fine print</a></li>
+</ul></nav>
+<button class="btn btn-ghost mobile-only" type="button" id="open-site-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu">Menu</button>
+</div>
+</header>
+<dialog class="dialog-content menu-panel" id="site-menu" aria-labelledby="site-menu-title" tabindex="-1" closedby="any">
+<h2 id="site-menu-title" class="dialog-title">Menu</h2>
+<p class="dialog-desc">Pages on this board.</p>
+<nav aria-label="Primary mobile"><ul class="mobile-links" style="display:grid">
+<li><a href="/davenport-table/preview/">House</a></li>
+<li><a href="/davenport-table/preview/people/">Peeps</a></li>
+<li><a href="/davenport-table/preview/rooms/">Rooms</a></li>
+<li><a href="/davenport-table/preview/games/">Games</a></li>
+<li><a href="/davenport-table/preview/requests/" aria-current="page">Requests</a></li>
+<li><a href="/davenport-table/preview/eats/">Eats</a></li>
+<li><a href="/davenport-table/preview/practical/">Fine print</a></li>
+</ul></nav>
+</dialog>
+<main id="content">
+<div class="wrap section stack">
+<p class="kicker">Public collections</p>
+<h1>Games Shea and Grease own</h1>
+<p class="lede">This list is a snapshot of two public BoardGameGeek owned pages. It is not the shelf. Adding a game you are bringing still happens on the Games page after you sign in with your edit code.</p>
+<p class="hint" id="request-status" role="status">Request saving is not live. The board update that would store a request has not been deployed, so nothing on this page is saved.</p>
+<div class="dt-toolbar">
+<div class="dt-toolbar__row">
+<label class="dt-search" for="owned-search">Search titles
+<input id="owned-search" type="search" autocomplete="off"/>
+</label>
+<label for="shelf-sort">Sort
+<select id="shelf-sort">
+<option value="name">Name</option>
+<option value="players">Players</option>
+<option value="time">Play time</option>
+<option value="weight">Weight</option>
+<option value="owner">Owner</option>
+</select>
+</label>
+<button type="button" id="shelf-dir" class="dt-dir">A to Z</button>
+<label for="owned-owner">Owner
+<select id="owned-owner">
+<option value="all">Anyone</option>
+<option value="Shea">Shea</option>
+<option value="Grease">Grease</option>
+<option value="both">Both</option>
+</select>
+</label>
+<label for="owned-kind">Kind
+<select id="owned-kind">
+<option value="all">Games and expansions</option>
+<option value="game">Games</option>
+<option value="expansion">Expansions</option>
+</select>
+</label>
+</div>
+<div class="dt-players"><span class="dt-players__label" id="plays-label">Plays with</span><div class="dt-chips" id="plays-with" role="group" aria-labelledby="plays-label"></div></div>
+<div class="dt-players"><span class="dt-players__label" id="best-label">Best with</span><div class="dt-chips" id="best-with" role="group" aria-labelledby="best-label"></div></div>
+<div class="dt-range"><span>Published range</span><label>Min at least <input id="min-at-least" type="number" min="1" max="20" inputmode="numeric"/></label><label>Max at most <input id="max-at-most" type="number" min="1" max="20" inputmode="numeric"/></label></div>
+<div class="dt-players"><span class="dt-players__label" id="time-label">Play time</span><div class="dt-chips" id="time-chips" role="group" aria-labelledby="time-label"></div></div>
+<div class="dt-players"><span class="dt-players__label" id="weight-label">Weight</span><div class="dt-chips" id="weight-chips" role="group" aria-labelledby="weight-label"></div></div>
+</div>
+<p id="owned-meta" class="hint">Loading the snapshot.</p>
+<p id="owned-count" class="hint" role="status"></p>
+<div id="owned-list" class="dt-grid"></div>
+<p id="player-sources" class="hint">Player counts are individual facts. Edition checks on a publisher page have no snapshot year. Other ranges are older public snapshots, not a current publisher guarantee: Matt Adam Houser, Ranked Board Game Data from BoardGameGeek, CC0, 2023; Jen Wadkins, Board Games Database from BoardGameGeek, CC BY-SA 3.0, updated January 17, 2022; Jesse van Elteren, BoardGameGeek reviews dataset, where 2025 is a filename and the collection date is not stated, used under BoardGameGeek’s terms rather than a public-domain grant. Sean Beck’s public games.csv has no stated license and no collection date; only its minimum and maximum are stored. An expansion count needs its base game. A maximum of 99 was left unverified. Hot Streak is 2–9+. Best-at, play time, weight, and box art come from Shea’s Game Shelf only when that snapshot already had the same BoardGameGeek id. Best-at is the BoardGameGeek community poll, not a publisher’s pick. Anything missing stays not verified.</p>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><p>The street address of the house is not published.</p></div></footer>
+<script>
+(function () {
+  var button = document.getElementById("open-site-menu");
+  var dialog = document.getElementById("site-menu");
+  if (!button || !dialog || !dialog.showModal) return;
+  button.addEventListener("click", function () {
+    dialog.showModal();
+    dialog.focus();
+    button.setAttribute("aria-expanded", "true");
+  });
+  dialog.addEventListener("close", function () {
+    button.setAttribute("aria-expanded", "false");
+    setTimeout(function () {
+      if (button.getClientRects().length) button.focus();
+    }, 0);
+  });
+  dialog.addEventListener("toggle", function () {
+    button.setAttribute("aria-expanded", dialog.open ? "true" : "false");
+  });
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    var pressedOutside = false;
+    function outside(event) {
+      var box = dialog.getBoundingClientRect();
+      return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+    }
+    dialog.addEventListener("pointerdown", function (event) { pressedOutside = outside(event); });
+    dialog.addEventListener("pointerup", function (event) {
+      if (pressedOutside && outside(event)) dialog.close();
+    });
+  }
+})();
+</script>
+<script src="/davenport-table/preview/retreat-config.js"></script>
+<script src="/davenport-table/preview/shelf-cards.js"></script>
+<script>
+(function () {
+  var list = document.getElementById("owned-list");
+  var meta = document.getElementById("owned-meta");
+  var count = document.getElementById("owned-count");
+  var search = document.getElementById("owned-search");
+  var owner = document.getElementById("owned-owner");
+  var kind = document.getElementById("owned-kind");
+  var games = [];
+  var cardState = ShelfCards.emptyState();
+  var live = false;
+  var you = null;
+  var saved = [];
+  var status = document.getElementById("request-status");
+  function ownersLabel(owners) {
+    if (owners.length === 2) return "Shea and Grease";
+    return owners[0] || "";
+  }
+  function show() {
+    var q = search.value.trim().toLowerCase();
+    var who = owner.value;
+    var which = kind.value;
+    var shown = [];
+    games.forEach(function (game) {
+      if (q && game.title.toLowerCase().indexOf(q) === -1) return;
+      if (who === "both" && game.owners.length !== 2) return;
+      if ((who === "Shea" || who === "Grease") && game.owners.indexOf(who) === -1) return;
+      if (which === "game" && game.isExpansion) return;
+      if (which === "expansion" && !game.isExpansion) return;
+      if (!ShelfCards.fits(ShelfCards.model(game), cardState)) return;
+      shown.push(game);
+    });
+    shown = ShelfCards.sort(shown, cardState, {
+      name: function (game) { return game.title; },
+      owner: function (game) { return ownersLabel(game.owners); },
+      model: function (game) { return ShelfCards.model(game); }
+    });
+    list.replaceChildren();
+    shown.forEach(function (game, index) {
+      var playersText = ShelfCards.sentence(game._players);
+      var decisions = "";
+      var related = saved.filter(function (row) { return row.bggId === game.bggId; });
+      if (related.length) {
+        decisions = " " + related.map(function (row) {
+          var choices = (row.decisions || []).map(function (item) { return item.owner + " " + item.decision; }).join(", ");
+          return "Requested by " + row.requesterName + (choices ? " (" + choices + ")" : " (waiting on an owner)");
+        }).join(" ");
+      }
+      var bgg = document.createElement("a");
+      bgg.href = game.url;
+      bgg.rel = "noopener noreferrer";
+      bgg.textContent = "View on BGG";
+      var mine = saved.find(function (row) { return you && row.bggId === game.bggId && row.requesterId === you.id; });
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn";
+      button.dataset.bgg = String(game.bggId);
+      if (mine) button.dataset.requestId = mine.id;
+      if (!live) {
+        button.disabled = true;
+        button.textContent = "Request";
+      } else if (!you) {
+        button.disabled = true;
+        button.textContent = "Sign in on Peeps";
+      } else if (mine) {
+        button.textContent = "Withdraw";
+        button.addEventListener("click", function (event) { withdraw(event.currentTarget.dataset.requestId); });
+      } else {
+        button.textContent = "Request";
+        button.addEventListener("click", function (event) { ask(Number(event.currentTarget.dataset.bgg)); });
+      }
+      list.appendChild(ShelfCards.renderCard({
+        id: game.bggId,
+        title: game.title,
+        titleTag: "h2",
+        who: ownersLabel(game.owners) + (game.isExpansion ? " · Expansion" : " · Game"),
+        hint: ownersLabel(game.owners) + (game.isExpansion ? " · Expansion" : " · Game") + " · " + playersText + "." + decisions,
+        hintClass: "hint dt-card__record",
+        model: ShelfCards.model(game),
+        eager: index < 6,
+        actions: [bgg, button]
+      }));
+    });
+    if (!shown.length) {
+      var empty = document.createElement("p");
+      empty.className = "dt-empty";
+      empty.textContent = "No games match those filters.";
+      list.appendChild(empty);
+    }
+    count.textContent = shown.length + " shown." + (live ? "" : " Request buttons stay off until the board update is deployed.");
+  }
+  var CODE_KEY = "retreat-edit-code";
+  function authHeaders(extra) {
+    var headers = { accept: "application/json" };
+    try {
+      var code = sessionStorage.getItem(CODE_KEY);
+      if (code) headers.authorization = "Bearer " + code;
+    } catch (e) {}
+    if (extra) Object.keys(extra).forEach(function (key) { headers[key] = extra[key]; });
+    return headers;
+  }
+  function api(path, options) {
+    return fetch(window.RETREAT_API + path, {
+      method: options && options.method || "GET",
+      credentials: "include",
+      headers: authHeaders(options && options.headers),
+      body: options && options.body
+    });
+  }
+  function clearCode() {
+    try { sessionStorage.removeItem(CODE_KEY); } catch (e) {}
+  }
+  function loadBoard() {
+    return api("/api/requests").then(function (response) {
+      if (!response.ok) throw new Error("off");
+      return response.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.requests)) throw new Error("off");
+      live = true;
+      saved = data.requests;
+      return api("/api/board");
+    }).then(function (response) {
+      if (response.status === 401) clearCode();
+      return response.json().then(function (board) { return { response: response, board: board }; });
+    }).then(function (result) {
+      if (result.response.headers.get("x-retreat-credential") === "stale") clearCode();
+      you = result.board && result.board.you ? result.board.you : null;
+      var n = saved.length;
+      if (you) status.textContent = "Signed in as " + you.nickname + ". " + n + " request" + (n === 1 ? "" : "s") + " on the board. A request is not the same as adding the game to the shelf.";
+      else status.textContent = "Request saving is on the board. Sign in on Peeps before asking for a game. A request is not a shelf entry. " + n + " request" + (n === 1 ? "" : "s") + " saved.";
+    }).catch(function () {
+      live = false;
+      saved = [];
+      you = null;
+      status.textContent = "Request saving is not live. The board update that would store a request has not been deployed, so nothing on this page is saved.";
+    });
+  }
+  function ask(bggId) {
+    api("/api/requests", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ bggId: bggId })
+    }).then(function (response) {
+      if (response.status === 401) clearCode();
+      return loadBoard();
+    }).then(show);
+  }
+  function withdraw(id) {
+    api("/api/requests/" + id, { method: "DELETE" }).then(function (response) {
+      if (response.status === 401) clearCode();
+      return loadBoard();
+    }).then(show);
+  }
+  function readCatalog(response) {
+    if (!response.ok) throw new Error("missing");
+    return response.json();
+  }
+  ShelfCards.wire({
+    plays: document.getElementById("plays-with"),
+    best: document.getElementById("best-with"),
+    time: document.getElementById("time-chips"),
+    weight: document.getElementById("weight-chips"),
+    sort: document.getElementById("shelf-sort"),
+    dir: document.getElementById("shelf-dir"),
+    min: document.getElementById("min-at-least"),
+    max: document.getElementById("max-at-most")
+  }, cardState, show);
+  api("/api/owned").then(readCatalog).catch(function () {
+    return fetch("/davenport-table/preview/collections/owned.json").then(readCatalog);
+  })
+    .then(function (data) {
+      games = data.games || [];
+      var shea = data.snapshots.find(function (row) { return row.owner === "Shea"; });
+      var grease = data.snapshots.find(function (row) { return row.owner === "Grease"; });
+      meta.textContent = "Raw rows " + data.rawRows + " (" + (shea ? shea.rawRows : "?") + " Shea, " + (grease ? grease.rawRows : "?") + " Grease). Unique games " + data.uniqueGames + ". Owned by both " + data.ownedByBoth + ". Grease's export repeated Hedbanz, id 23049.";
+      search.addEventListener("input", show);
+      owner.addEventListener("change", show);
+      kind.addEventListener("change", show);
+      return ShelfCards.loadSupport().then(function (support) {
+        ShelfCards.ingest(games, support.players, support.facts);
+        return loadBoard().then(show);
+      });
+    })
+    .catch(function () {
+      count.textContent = "The owned snapshot did not load.";
+    });
+})();
+</script>
+</body>
+</html>
