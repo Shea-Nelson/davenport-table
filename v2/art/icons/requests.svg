@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-hidden="true"><style>
+.sp{transform-box:fill-box;transform-origin:center;animation:ic-tw 3.2s ease-in-out infinite}
+.bub{transform-box:fill-box;transform-origin:20% 100%;animation:ic-pop 5s ease-in-out infinite}
+@keyframes ic-tw{0%,100%{transform:scale(1)}50%{transform:scale(.78)}}
+@keyframes ic-pop{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.sp,.bub{animation:none}}
+</style>
+<g class="bub">
+<path d="M16 22h60a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H42L26 84V70h-10a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#ffc145" stroke="#0a1a2a" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#0a1a2a"><circle cx="32" cy="46" r="4.5"/><circle cx="46" cy="46" r="4.5"/><circle cx="60" cy="46" r="4.5"/></g>
+</g>
+<path class="sp" d="M80 4c1.5 8 4 10.5 12 12-8 1.5-10.5 4-12 12-1.5-8-4-10.5-12-12 8-1.5 10.5-4 12-12z" fill="#ff8fb1" stroke="#0a1a2a" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
