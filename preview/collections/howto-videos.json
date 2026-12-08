@@ -1,0 +1,89 @@
+{
+  "note": "YouTube how-to-play videos for the shelf. Each URL was checked with YouTube oEmbed on December 8, 2026. Keys are the shelf titles. 'label' is the short game name used in the link text '<label> How To Play'. Games with no good teaching video are left out on purpose.",
+  "games": {
+    "Captain Sonar": {
+      "label": "Captain Sonar",
+      "url": "https://www.youtube.com/watch?v=U2Diix5qYJo",
+      "videoTitle": "How to Play Captain Sonar in 8 Minutes",
+      "channel": "RTFM"
+    },
+    "Quacks All In Edition": {
+      "label": "Quacks",
+      "url": "https://www.youtube.com/watch?v=Yh-e-B00VNc",
+      "videoTitle": "How to play QUACKS",
+      "channel": "CMYK"
+    },
+    "Blood on the Clocktower": {
+      "label": "Blood on the Clocktower",
+      "url": "https://www.youtube.com/watch?v=M-aZP47Nm9g",
+      "videoTitle": "How to Play | Blood on the Clocktower",
+      "channel": "Blood on the Clocktower"
+    },
+    "Betrayal at House on the Hill (2nd Edition)": {
+      "label": "Betrayal at House on the Hill",
+      "url": "https://www.youtube.com/watch?v=V3UmdlVYWHc",
+      "videoTitle": "How to play Betrayal at House on the Hill in 5 minutes",
+      "channel": "Teach The Table"
+    },
+    "Wildlands": {
+      "label": "Wildlands",
+      "url": "https://www.youtube.com/watch?v=l_CXFpBKFIc",
+      "videoTitle": "Wildlands - How To Play",
+      "channel": "Watch It Played"
+    },
+    "Saboteur": {
+      "label": "Saboteur",
+      "url": "https://www.youtube.com/watch?v=Gx3yAZFZnrs",
+      "videoTitle": "How To Play Saboteur",
+      "channel": "Nerds of the West"
+    },
+    "Hit the Silk!": {
+      "label": "Hit the Silk!",
+      "url": "https://www.youtube.com/watch?v=DQjTkK2Ggd4",
+      "videoTitle": "Hit The Silk! Game Overview",
+      "channel": "Escape Plan"
+    },
+    "Decrypto": {
+      "label": "Decrypto",
+      "url": "https://www.youtube.com/watch?v=2DBg7Z2-pQ4",
+      "videoTitle": "Decrypto - How To Play",
+      "channel": "Watch It Played"
+    },
+    "Excalibur": {
+      "label": "Excalibur",
+      "url": "https://www.youtube.com/watch?v=Z67BM1kvxyM",
+      "videoTitle": "Excalibur | How to Play | Learn to Play in 6 Minutes! | A Party Board Game of Wits and Trickery!",
+      "channel": "kovray"
+    },
+    "Feed the Kraken": {
+      "label": "Feed the Kraken",
+      "url": "https://www.youtube.com/watch?v=pWlT03Ge6gs",
+      "videoTitle": "FEED THE KRAKEN - Thematic Overview & Essential Rules",
+      "channel": "SHADOWTIDE"
+    },
+    "Gravwell: 2nd Edition": {
+      "label": "Gravwell",
+      "url": "https://www.youtube.com/watch?v=g2QyY9bQhW8",
+      "videoTitle": "Gravwell 2nd Edition - How to Play this fun racing game!",
+      "channel": "Meeple University"
+    },
+    "Tales from the Red Dragon Inn": {
+      "label": "Tales from the Red Dragon Inn",
+      "url": "https://www.youtube.com/watch?v=tsNzkN1cOvI",
+      "videoTitle": "How to Play Tales from the Red Dragon Inn 1 - Setup and Rounds",
+      "channel": "SlugFest Games"
+    },
+    "Thunder Road: Vendetta": {
+      "label": "Thunder Road",
+      "url": "https://www.youtube.com/watch?v=AGhHt6mDXMU",
+      "videoTitle": "Thunder Road: Vendetta - How To Play",
+      "channel": "Watch It Played"
+    },
+    "Deception: Murder in Hong Kong (English second edition)": {
+      "label": "Deception: Murder in Hong Kong",
+      "url": "https://www.youtube.com/watch?v=AuBmikjCgjI",
+      "videoTitle": "How to Play Deception: Murder in Hong Kong",
+      "channel": "Geek & Sundry"
+    }
+  }
+}
