@@ -921,3 +921,63 @@ main > .wrap.section.stack:first-child > h1 {
   filter: drop-shadow(0 3px 12px #06142a99);
 }
 main > .wrap.section.stack:first-child > p.kicker { background: #fffaf2; }
+
+/* ===== R13: descenders (g, p, y, q) no longer clipped =====
+   Two causes: the wavy text-decoration underline sat .2em under the baseline, inside the
+   Fraunces descender zone (~.25em), so it painted over the tails; and gradient-text elements
+   (background-clip: text) with tight line-height ended their box above the descender tips.
+   The wave now sits below the descenders (offset .36em), wrapped lines get room (1.4), and
+   gradient text gets bottom padding so the gradient covers the whole glyph. */
+main h2:not(.dialog-title),
+main .wrap.section.stack > h1 {
+  text-underline-offset: .36em !important;
+  line-height: 1.4 !important;
+  padding-bottom: .5em !important;
+}
+#brought-total, .cost-figures .display, .hero h1 {
+  padding-bottom: .2em !important;
+}
+
+/* R13: "How To Play" video links on shelf cards and the game detail */
+.dt-howto {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 44px; padding: .35rem .85rem .35rem .45rem;
+  border-radius: 999px; border: 2px solid var(--ink);
+  background: #fff3d1; box-shadow: 0 3px 0 var(--ink);
+  color: var(--ink) !important; font-weight: 700; font-size: .92rem; line-height: 1.2;
+  text-decoration: none !important;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.dt-howto:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); background: #ffe6a3; }
+.dt-howto:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
+.dt-howto__play {
+  width: 1.7rem; height: 1.7rem; flex: none; border-radius: 50%;
+  background: var(--coral); border: 2px solid var(--ink); position: relative;
+}
+.dt-howto__play::after {
+  content: ""; position: absolute; left: 56%; top: 50%; translate: -50% -50%;
+  border-style: solid; border-width: .32rem 0 .32rem .52rem; border-color: transparent transparent transparent #fffaf2;
+}
+.dt-howto-row { margin: .4rem 0 .8rem; }
+.dt-card__actions .dt-howto { font-size: .86rem; }
+@media (prefers-reduced-motion: reduce) { .dt-howto { transition: none; } }
+
+/* ===== R13b: hero foot wave reaches both edges through its whole sway =====
+   Cause: v2-wave slid the wave as a background-position (0 -> 120px) on a no-repeat
+   background sized exactly to the hero, so the left end of the wave moved in and left a gap.
+   Fix: the ::after box now runs 240px past the hero on each side, the wave image is tiled
+   three times in a new wave-wide.svg (each tile = 100vw, so the wave keeps its old shape),
+   and the sway is a transform (translateX 0 -> 120px), compositor-only.
+   The animation only runs under prefers-reduced-motion: no-preference, as before. */
+.hero::after {
+  left: -240px !important;
+  right: -240px !important;
+  background-image: url("wave-wide.svg") !important;
+  background-repeat: repeat-x !important;
+  background-size: 300vw 100% !important;
+  background-position: 0 bottom !important;
+}
+@keyframes v2-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(120px); }
+}

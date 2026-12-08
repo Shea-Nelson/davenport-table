@@ -961,3 +961,23 @@ main .wrap.section.stack > h1 {
 .dt-howto-row { margin: .4rem 0 .8rem; }
 .dt-card__actions .dt-howto { font-size: .86rem; }
 @media (prefers-reduced-motion: reduce) { .dt-howto { transition: none; } }
+
+/* ===== R13b: hero foot wave reaches both edges through its whole sway =====
+   Cause: v2-wave slid the wave as a background-position (0 -> 120px) on a no-repeat
+   background sized exactly to the hero, so the left end of the wave moved in and left a gap.
+   Fix: the ::after box now runs 240px past the hero on each side, the wave image is tiled
+   three times in a new wave-wide.svg (each tile = 100vw, so the wave keeps its old shape),
+   and the sway is a transform (translateX 0 -> 120px), compositor-only.
+   The animation only runs under prefers-reduced-motion: no-preference, as before. */
+.hero::after {
+  left: -240px !important;
+  right: -240px !important;
+  background-image: url("wave-wide.svg") !important;
+  background-repeat: repeat-x !important;
+  background-size: 300vw 100% !important;
+  background-position: 0 bottom !important;
+}
+@keyframes v2-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(120px); }
+}

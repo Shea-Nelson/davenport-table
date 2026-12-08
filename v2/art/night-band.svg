@@ -9,10 +9,10 @@
 <style>
 .nb-tw{animation:nb-tw 4.6s ease-in-out infinite}.nb-t2{animation-duration:6.2s;animation-delay:-2s}.nb-t3{animation-duration:3.8s;animation-delay:-1.1s}
 @keyframes nb-tw{0%,100%{opacity:.95}50%{opacity:.3}}
-.nb-ss{animation:nb-ss 11s linear infinite}
-@keyframes nb-ss{0%{transform:translate(0,0);opacity:0}4%{opacity:1}16%{opacity:1}22%{transform:translate(420px,150px);opacity:0}100%{transform:translate(420px,150px);opacity:0}}
-.nb-ss2{animation:nb-ss2 14s linear infinite;animation-delay:-6s}
-@keyframes nb-ss2{0%{transform:translate(0,0);opacity:0}4%{opacity:1}15%{opacity:1}20%{transform:translate(360px,130px);opacity:0}100%{transform:translate(360px,130px);opacity:0}}
+.nb-ss{animation:nb-ss 26s linear infinite}
+@keyframes nb-ss{0%{transform:translate(0,0);opacity:0}1.5%{opacity:1}6%{opacity:1}9%{transform:translate(420px,150px);opacity:0}100%{transform:translate(420px,150px);opacity:0}}
+.nb-ss2{animation:nb-ss2 26s linear infinite}
+@keyframes nb-ss2{0%,49%{transform:translate(0,0);opacity:0}50.5%{opacity:1}56%{opacity:1}59%{transform:translate(-300px,190px);opacity:0}100%{transform:translate(-300px,190px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.nb-tw,.nb-ss,.nb-ss2{animation:none}.nb-ss2{opacity:0}}
 </style></defs>
 <g mask="url(#nb-m)">
@@ -27,5 +27,5 @@
 <circle cx="1262" cy="96" r="110" fill="url(#nb-moong)"/>
 <g mask="url(#nb-moonm)"><circle cx="1262" cy="96" r="50" fill="url(#nb-moonb)"/></g>
 <g transform="translate(560 20)"><g class="nb-ss"><g transform="rotate(20)"><path d="M0 0 L150 -2.4 L153 0 L150 2.4Z" fill="url(#nb-ss)"/><circle cx="150" r="9" fill="#fffaf2" opacity=".9"/><circle cx="150" r="3.4" fill="#fff"/></g></g></g>
-<g transform="translate(120 60)"><g class="nb-ss2"><g transform="rotate(20)"><path d="M0 0 L120 -2.2 L123 0 L120 2.2Z" fill="url(#nb-ss)"/><circle cx="120" r="7" fill="#fffaf2" opacity=".85"/><circle cx="120" r="2.8" fill="#fff"/></g></g></g>
+<g transform="translate(1010 8)"><g class="nb-ss2"><g transform="rotate(-32) scale(-1 1)"><path d="M0 0 L120 -2.2 L123 0 L120 2.2Z" fill="url(#nb-ss)"/><circle cx="120" r="7" fill="#fffaf2" opacity=".85"/><circle cx="120" r="2.8" fill="#fff"/></g></g></g>
 </g></svg>

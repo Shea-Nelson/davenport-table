@@ -22,11 +22,64 @@
   var host = document.createElement("section");
   host.id = "brought-summary";
   host.className = "stack";
-  host.innerHTML = '<h2 id="brought-heading">Games being brought</h2><p class="display" id="brought-total">Loading the shelf.</p><p class="hint">Each number is one shelf entry: a peep who is bringing that game. Two peeps bringing the same title count as two. Pending and declined requests are not included.</p><ul id="brought-by-peep"></ul><div class="dt-toolbar" id="games-toolbar"><div class="dt-toolbar__row"><label class="dt-search"><span class="sr-only">Search the shelf</span><input id="gb-search" type="search" placeholder="Search titles" autocomplete="off"></label><label class="sr-only" for="gb-sort">Sort</label><select id="gb-sort"><option value="name">Name</option><option value="players">Players</option><option value="time">Play time</option><option value="weight">Weight</option><option value="owner">Owner</option></select><button type="button" id="gb-dir" class="dt-dir">A to Z</button><label for="gb-owner">Brought by</label><select id="gb-owner"><option value="">Anyone</option></select></div><div class="dt-players"><span class="dt-players__label" id="gb-plays-label">Plays with</span><div class="dt-chips" id="gb-plays" role="group" aria-labelledby="gb-plays-label"></div></div><div class="dt-players"><span class="dt-players__label" id="gb-best-label">Best with</span><div class="dt-chips" id="gb-best" role="group" aria-labelledby="gb-best-label"></div></div><div class="dt-range"><span>Published range</span><label>Min at least <input id="gb-min" type="number" min="1" max="20" inputmode="numeric"></label><label>Max at most <input id="gb-max" type="number" min="1" max="20" inputmode="numeric"></label></div><div class="dt-players"><span class="dt-players__label" id="gb-time-label">Play time</span><div class="dt-chips" id="gb-time" role="group" aria-labelledby="gb-time-label"></div></div><div class="dt-players"><span class="dt-players__label" id="gb-weight-label">Weight</span><div class="dt-chips" id="gb-weight" role="group" aria-labelledby="gb-weight-label"></div></div><p class="hint dt-help">Plays with, best with, and the min/max range use verified counts only. A game without a verified count stays out of those filters. Best with is the BoardGameGeek community poll when Shea’s Game Shelf already had that id.</p></div><div id="shelf-cards" class="dt-grid"></div><h2 id="requested-heading">Requested</h2><p class="hint" id="requested-status">Loading requests.</p><div id="requested-list" class="dt-grid"></div>';
+  host.innerHTML = '<h2 id="brought-heading">The bring-list</h2><p class="display" id="brought-total">Loading the shelf.</p><p class="hint">Each number is one shelf entry: a peep who is bringing that game. Two peeps bringing the same title count as two. Pending and declined requests are not included.</p><ul id="brought-by-peep"></ul><div class="dt-toolbar" id="games-toolbar"><div class="dt-toolbar__row"><label class="dt-search"><span class="sr-only">Search the shelf</span><input id="gb-search" type="search" placeholder="Search titles" autocomplete="off"></label><label class="sr-only" for="gb-sort">Sort</label><select id="gb-sort"><option value="name">Name</option><option value="players">Players</option><option value="time">Play time</option><option value="weight">Weight</option><option value="owner">Owner</option></select><button type="button" id="gb-dir" class="dt-dir">A to Z</button><label for="gb-owner">Brought by</label><select id="gb-owner"><option value="">Anyone</option></select></div><div class="dt-players"><span class="dt-players__label" id="gb-plays-label">Plays with</span><div class="dt-chips" id="gb-plays" role="group" aria-labelledby="gb-plays-label"></div></div><div class="dt-players"><span class="dt-players__label" id="gb-best-label">Best with</span><div class="dt-chips" id="gb-best" role="group" aria-labelledby="gb-best-label"></div></div><div class="dt-range"><span>Published range</span><label>Min at least <input id="gb-min" type="number" min="1" max="20" inputmode="numeric"></label><label>Max at most <input id="gb-max" type="number" min="1" max="20" inputmode="numeric"></label></div><div class="dt-players"><span class="dt-players__label" id="gb-time-label">Play time</span><div class="dt-chips" id="gb-time" role="group" aria-labelledby="gb-time-label"></div></div><div class="dt-players"><span class="dt-players__label" id="gb-weight-label">Weight</span><div class="dt-chips" id="gb-weight" role="group" aria-labelledby="gb-weight-label"></div></div><p class="hint dt-help">Plays with, best with, and the min/max range use verified counts only. A game without a verified count stays out of those filters. Best with is the BoardGameGeek community poll when Shea’s Game Shelf already had that id.</p></div><div id="shelf-cards" class="dt-grid"></div><h2 id="requested-heading">Requested</h2><p class="hint" id="requested-status">Loading requests.</p><div id="requested-list" class="dt-grid"></div>';
   var state = { plays: null, best: null, sort: "name", dir: "asc", min: null, max: null, time: null, weight: null, owner: "", q: "" };
   var lastBoard = null;
   var lastRequests = null;
   var shelfSig = "";
+  var howTo = null;
+  var howToLoading = false;
+  function loadHowTo() {
+    if (howTo || howToLoading) return;
+    howToLoading = true;
+    fetch("/davenport-table/collections/howto-videos.json").then(function (response) {
+      return response.ok ? response.json() : null;
+    }).then(function (data) {
+      howTo = (data && data.games) || {};
+      repaint();
+      paintDetailHowTo();
+    }).catch(function () { howTo = {}; });
+  }
+  function howToFor(title) {
+    if (!howTo || !title) return null;
+    if (howTo[title]) return howTo[title];
+    var want = String(title).trim().toLowerCase();
+    var keys = Object.keys(howTo);
+    for (var i = 0; i < keys.length; i += 1) if (keys[i].toLowerCase() === want) return howTo[keys[i]];
+    return null;
+  }
+  function howToLink(title, extraClass) {
+    var item = howToFor(title);
+    if (!item || !/^https:\/\/www\.youtube\.com\/watch\?v=/.test(item.url)) return null;
+    var a = document.createElement("a");
+    a.className = "dt-howto" + (extraClass ? " " + extraClass : "");
+    a.href = item.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.innerHTML = '<span class="dt-howto__play" aria-hidden="true"></span><span class="dt-howto__txt"></span>';
+    a.querySelector(".dt-howto__txt").textContent = (item.label || title) + " How To Play";
+    a.setAttribute("aria-label", (item.label || title) + " How To Play (YouTube video, opens in a new tab)");
+    return a;
+  }
+  // The game detail (?id=...#game-focus) is React markup; add the video link after its sources list.
+  function paintDetailHowTo() {
+    var detail = document.querySelector('section[aria-labelledby="game-focus"]');
+    if (!detail) return;
+    var heading = document.getElementById("game-focus");
+    var title = heading ? heading.textContent.trim() : "";
+    var rules = detail.querySelector('section[aria-labelledby="rules-title"]');
+    if (!rules || !title) return;
+    var existing = rules.querySelector(".dt-howto");
+    var link = howToLink(title, "dt-howto--detail");
+    if (!link) { if (existing) existing.remove(); return; }
+    if (existing && existing.getAttribute("href") === link.getAttribute("href")) return;
+    if (existing) existing.remove();
+    var wrap = document.createElement("p");
+    wrap.className = "dt-howto-row";
+    wrap.appendChild(link);
+    var sources = rules.querySelector("ul");
+    if (sources) sources.insertAdjacentElement("beforebegin", wrap); else rules.appendChild(wrap);
+  }
   var wired = false;
 
   function place() {
@@ -78,7 +131,7 @@
     names.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
     var total = games.length;
     var sum = names.reduce(function (n, person) { return n + person.count; }, 0);
-    host.querySelector("#brought-total").textContent = total + (total === 1 ? " game being brought" : " games being brought");
+    host.querySelector("#brought-total").textContent = total + (total === 1 ? " game we're bringing" : " games we're bringing");
     var list = host.querySelector("#brought-by-peep");
     list.replaceChildren();
     names.forEach(function (person) {
@@ -131,6 +184,7 @@
       var link = document.createElement("a");
       link.href = "/davenport-table/games?id=" + encodeURIComponent(game.id) + "#game-focus";
       link.textContent = "Open shelf entry";
+      var howToNode = howToLink(game.title);
       var card = window.ShelfCards.renderCard({
         id: game.id,
         title: game.title,
@@ -139,7 +193,7 @@
         hint: game.note ? "Note: " + game.note : "",
         model: row.model,
         eager: index < 4,
-        actions: [link]
+        actions: [link, howToNode]
       });
       list.appendChild(card);
     });
@@ -301,8 +355,10 @@
     load();
   }
   boot();
+  loadHowTo();
   new MutationObserver(function (records) {
     var inside = records.every(function (record) { return record.target === host || host.contains(record.target); });
+    paintDetailHowTo();
     if (inside) return;
     place();
     var plain = document.querySelector("ul.plain-list");
