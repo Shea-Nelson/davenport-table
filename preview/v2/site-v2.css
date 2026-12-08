@@ -871,3 +871,53 @@ main .wrap.section.stack > h1::after { display: none !important; } /* old highli
 
 /* R11: wrapped titles get room so the wave never touches the next line */
 main h2:not(.dialog-title), main .wrap.section.stack > h1 { line-height: 1.2 !important; }
+
+/* R11 fixes: Fine print is not a requests item, so it gets the old star, not the speech bubble */
+.desk-nav a[href$="/practical/"]::before, [role="dialog"] nav a[href$="/practical/"]::before { background-image: url("sparkle.svg"); }
+/* the photo caption was sitting on the art's game pieces */
+.hero-photo figcaption { width: fit-content; margin: .9rem auto 0 !important; padding: .3rem .9rem !important; border-radius: 999px; background: #06142ad9 !important; color: #fff3dc !important; }
+@media (max-width: 700px) {
+  .hero-photo { padding-bottom: 7.5rem; }
+  .hero-photo figcaption { margin-top: .6rem !important; }
+}
+
+/* ===== R12: phone moon clear of the kicker, no stray dot, desktop palms, inner-page night band ===== */
+/* phone: the kicker pill shrinks to its text so the moon at the top right stays clear */
+@media (max-width: 700px) {
+  .hero .kicker { width: fit-content; max-width: min(66%, 16.5rem); text-wrap: balance; }
+  /* the "·" separators move onto the link before them, so a wrapped "Photo sources" never starts with a dot */
+  .hero-copy > p:last-child { font-size: 0 !important; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.4rem; }
+  .hero-copy > p:last-child a { font-size: 1rem; position: relative; }
+  .hero-copy > p:last-child a:not(:last-child)::after { content: "·"; position: absolute; right: -.85rem; top: 50%; translate: 0 -50%; color: #ffc145; font-weight: 700; }
+}
+/* desktop: show the full width of the night art so both palm silhouettes read as palms */
+@media (min-width: 861px) {
+  .hero {
+    background:
+      url("art/hero-night.svg") center top / 100% auto no-repeat,
+      #062a3e !important;
+  }
+}
+/* inner pages: night-sky band behind the title. It is anchored to the title box, so it starts at the
+   top of the page and ends just below the title whatever the title length. */
+main > .wrap.section.stack:first-child { isolation: isolate; }
+main > .wrap.section.stack:first-child > h1 { anchor-name: --v2-inner-title; }
+main > .wrap.section.stack:first-child::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  position-anchor: --v2-inner-title;
+  top: 0; bottom: calc(anchor(bottom) - 1.3rem);
+  left: 50%; width: 100vw; translate: -50% 0;
+  background: url("art/night-band.svg") right top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1rem), transparent 100%);
+}
+@supports not (anchor-name: --x) {
+  main > .wrap.section.stack:first-child::after { bottom: auto; height: 24rem; }
+}
+main > .wrap.section.stack:first-child > h1 {
+  background: linear-gradient(170deg, #fffaf2 0%, #ffe6b0 55%, #ffc145 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 12px #06142a99);
+}
+main > .wrap.section.stack:first-child > p.kicker { background: #fffaf2; }
