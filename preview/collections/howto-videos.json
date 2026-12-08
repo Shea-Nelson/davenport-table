@@ -1,5 +1,5 @@
 {
-  "note": "YouTube how-to-play videos for the shelf. Each URL was checked with YouTube oEmbed on December 8, 2026. Keys are the shelf titles. 'label' is the short game name used in the link text '<label> How To Play'. Games with no good teaching video are left out on purpose.",
+  "note": "YouTube how-to-play videos for the shelf. Each URL was checked with YouTube oEmbed on December 8, 2026. Keys are the shelf titles. 'label' is the short game name used in the link text '<label> How To Play'. Where the teaching starts partway into a video, the link carries a &t=<seconds>s start time (The Dealer at 1:01, Sunken Sailor at 28:15).",
   "games": {
     "Captain Sonar": {
       "label": "Captain Sonar",
@@ -84,6 +84,18 @@
       "url": "https://www.youtube.com/watch?v=AuBmikjCgjI",
       "videoTitle": "How to Play Deception: Murder in Hong Kong",
       "channel": "Geek & Sundry"
+    },
+    "The Dealer": {
+      "label": "The Dealer",
+      "url": "https://www.youtube.com/watch?v=jJ-H_gg4A68&t=61s",
+      "videoTitle": "Let's Play THE DEALER | Board Game Club",
+      "channel": "No Rolls Barred"
+    },
+    "Sunken Sailor": {
+      "label": "Sunken Sailor",
+      "url": "https://www.youtube.com/watch?v=XrEbKXSbSR4&t=1695s",
+      "videoTitle": "Top 20 Party Games You NEED for Game Night (20–11)",
+      "channel": "Board Game Journey"
     }
   }
 }
