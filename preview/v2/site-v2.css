@@ -796,3 +796,78 @@ main > section.section h2 { margin-top: .2rem; }
 
 .photo-grid .food-photo { border-radius: var(--r-md) !important; overflow: clip; }
 .photo-grid .food-photo img { max-height: 30rem; }
+
+/* ===== S1: text-width wavy underline on every title =====
+   Drawn as a text-decoration, so it is exactly as wide as the title's text on
+   every line of a wrapped title and follows centered text. */
+main h2:not(.dialog-title),
+main .wrap.section.stack > h1 {
+  background-image: none !important;
+  padding-bottom: .28em !important;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: .075em;
+  text-underline-offset: .2em;
+  text-decoration-skip-ink: none;
+}
+main h2 > a { text-decoration: none !important; background-image: none !important; }
+main h2 > a::after { text-decoration: none; }
+.dt-card h3, .dt-card h2 { text-decoration: none !important; background-image: none !important; padding-bottom: 0 !important; }
+main .wrap.section.stack > h1::after { display: none !important; } /* old highlighter behind inner-page titles */
+
+/* ===== R11: Chiana's animated night hero + animated icons =====
+   The art is a CSS background, so React markup is untouched (no hydration risk).
+   SVG CSS animation runs inside background images; each SVG carries its own
+   prefers-reduced-motion still frame. All its motion is transform/opacity. */
+.hero {
+  background: url("art/hero-night.svg") center / cover no-repeat, #06142a !important;
+  min-height: min(48vw, 46rem);
+}
+@media (max-width: 700px) {
+  .hero { background-image: url("art/hero-night-mobile.svg") !important; background-position: center top !important; }
+}
+.hero::before { display: none !important; } /* the old sun: the moon replaces it */
+.hero::after { z-index: 0; } /* wave into the paper below */
+.hero-copy { align-self: start; z-index: 1; }
+.hero-copy::after { display: none !important; } /* pieces live in the art now */
+.hero h1 {
+  background: linear-gradient(170deg, #fffaf2 0%, #ffe6b0 55%, #ffc145 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  filter: drop-shadow(0 3px 14px #06142acc);
+}
+.hero .deck { color: #f3e9da !important; text-shadow: 0 1px 10px #06142a; }
+.hero-copy > p:last-child, .hero-copy > p:last-child a { color: #c9f5ef !important; }
+.hero-copy > p:last-child a { text-decoration-color: #ffc14599; }
+.hero .kicker { background: #fffaf2; }
+.hero-photo { align-self: center; margin-block: 3rem 5rem !important; }
+.hero-photo img { max-height: 26rem !important; border-color: #ffe6b0; box-shadow: 0 0 0 6px #ffc14522, 0 30px 70px -20px #000a; }
+.hero-photo figcaption { color: #f3e9da !important; text-shadow: 0 1px 8px #06142a; }
+.hero-photo::before { display: none; } /* the art has real palms */
+@media (forced-colors: active) { .hero { background: Canvas !important; } .hero h1 { filter: none; } }
+
+/* nav + menu icons: Chiana's animated set */
+.desk-nav a, [role="dialog"] nav a { display: inline-flex !important; align-items: center; gap: .4rem; }
+.desk-nav a::before, [role="dialog"] nav a::before {
+  content: ""; width: 1.35rem; height: 1.35rem; flex: none;
+  background: url("art/icons/house.svg") center / contain no-repeat;
+}
+.desk-nav a[href$="/people/"]::before, [role="dialog"] nav a[href$="/people/"]::before { background-image: url("art/icons/peeps.svg"); }
+.desk-nav a[href$="/rooms/"]::before, [role="dialog"] nav a[href$="/rooms/"]::before { background-image: url("art/icons/rooms.svg"); }
+.desk-nav a[href$="/games/"]::before, [role="dialog"] nav a[href$="/games/"]::before { background-image: url("art/icons/games.svg"); }
+.desk-nav a[href$="/requests/"]::before, [role="dialog"] nav a[href$="/requests/"]::before { background-image: url("art/icons/requests.svg"); }
+.desk-nav a[href$="/eats/"]::before, [role="dialog"] nav a[href$="/eats/"]::before { background-image: url("art/icons/eats.svg"); }
+.desk-nav a[href$="/practical/"]::before, [role="dialog"] nav a[href$="/practical/"]::before { background-image: url("art/icons/requests.svg"); }
+
+/* cabinet cards: lanai = house, Mario room = games, loft = peeps, bedrooms = rooms */
+.card-grid > article.sheet::after { background: url("art/icons/house.svg") center / 84% no-repeat, #dff7f3 !important; }
+.card-grid > article.sheet:nth-child(4n+2)::after { background: url("art/icons/games.svg") center / 84% no-repeat, #ffe6de !important; }
+.card-grid > article.sheet:nth-child(4n+3)::after { background: url("art/icons/peeps.svg") center / 84% no-repeat, #ffe9f0 !important; }
+.card-grid > article.sheet:nth-child(4n+4)::after { background: url("art/icons/rooms.svg") center / 84% no-repeat, #fff1cc !important; }
+/* restaurant cards keep their photos */
+.card-grid > article.sheet:has(> .food-photo)::after { display: none !important; }
+/* the floating Roll button gets the wobbling die */
+.v2-roll__die { background: url("art/icons/games.svg") center / contain no-repeat !important; }
+
+/* R11: wrapped titles get room so the wave never touches the next line */
+main h2:not(.dialog-title), main .wrap.section.stack > h1 { line-height: 1.2 !important; }

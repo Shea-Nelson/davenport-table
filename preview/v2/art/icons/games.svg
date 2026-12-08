@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-hidden="true"><style>
+.die{transform-box:fill-box;transform-origin:50% 100%;animation:ic-wob 5s ease-in-out infinite}
+@keyframes ic-wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.die{animation:none}}
+</style>
+<ellipse cx="48" cy="86" rx="30" ry="4" fill="#0a1a2a" opacity=".18"/>
+<g class="die">
+<rect x="18" y="18" width="60" height="60" rx="15" fill="#2ec4b6" stroke="#0a1a2a" stroke-width="4"/>
+<path d="M26 26h44a8 8 0 0 1 8 8v4H18v-4a8 8 0 0 1 8-8z" fill="#5fe0d2"/>
+<g fill="#fffaf2"><circle cx="34" cy="34" r="5"/><circle cx="62" cy="34" r="5"/><circle cx="48" cy="48" r="5"/><circle cx="34" cy="62" r="5"/><circle cx="62" cy="62" r="5"/></g>
+</g></svg>
