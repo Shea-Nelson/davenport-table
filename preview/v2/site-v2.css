@@ -898,6 +898,16 @@ main h2:not(.dialog-title), main .wrap.section.stack > h1 { line-height: 1.2 !im
       #062a3e !important;
   }
 }
+/* ===== R16 (preview only): 861-1024px use a taller-viewBox copy of the desktop night art whose palm trunks
+   continue down past the bottom edge of the hero. Same scale as hero-night.svg (width-driven), so the top of the
+   scene is unchanged; 701-860 (cover) and >=1025 keep hero-night.svg. ===== */
+@media (min-width: 861px) and (max-width: 1024px) {
+  .hero {
+    background:
+      url("art/hero-night-mid.svg") center top / 100% auto no-repeat,
+      #062a3e !important;
+  }
+}
 /* inner pages: night-sky band behind the title. It is anchored to the title box, so it starts at the
    top of the page and ends just below the title whatever the title length. */
 main > .wrap.section.stack:first-child { isolation: isolate; }
