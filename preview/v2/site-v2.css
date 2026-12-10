@@ -908,6 +908,15 @@ main h2:not(.dialog-title), main .wrap.section.stack > h1 { line-height: 1.2 !im
       #062a3e !important;
   }
 }
+/* ===== R17 (preview only): >=1025px use the R16 taller-viewBox art with the sunset glow clipped at y=900,
+   so the palm trunks continue down the sides past the hero bottom without the glow showing below the art. ===== */
+@media (min-width: 1025px) {
+  .hero {
+    background:
+      url("art/hero-night-wide.svg") center top / 100% auto no-repeat,
+      #062a3e !important;
+  }
+}
 /* inner pages: night-sky band behind the title. It is anchored to the title box, so it starts at the
    top of the page and ends just below the title whatever the title length. */
 main > .wrap.section.stack:first-child { isolation: isolate; }
