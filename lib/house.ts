@@ -179,7 +179,7 @@ export const HOUSE_GALLERY: { id: string; title: string; lede: string; shots: Ga
   {
     id: "pool",
     title: "Pool and spa, on the house",
-    lede: "The private pool and spa, inside the screen. The water park down the path is a different set of pictures.",
+    lede: "The private pool and spa, inside the screen. Heat is optional and has to be picked before arrival. The water park down the path is a different set of pictures.",
     shots: [
       {
         ...shot("2882994322", "Screened lanai with a rectangular pool and an octagonal spa in front, an outdoor dining table under the roof, and palms beyond the screen."),
@@ -206,7 +206,7 @@ export const HOUSE_GALLERY: { id: string; title: string; lede: string; shots: Ga
     shots: [
       {
         ...shot("2882994281", "Covered patio with a built-in grill, wicker dining chairs, and the screened pool to the right."),
-        caption: "A grill is visible. The listing prices an optional BBQ at $100 for the stay. That fee is not in the lodging split.",
+        caption: "A grill is visible. Grease says they can arrange a BBQ rental for $100 for the stay. That fee is not in the lodging split.",
       },
       {
         ...shot("2882993671", "Screened lanai with a wicker sofa, a glass dining table set for six in this view, opening into the indoor dining room."),

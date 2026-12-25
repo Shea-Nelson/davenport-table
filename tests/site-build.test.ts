@@ -54,6 +54,45 @@ test("preview/ is generated: every site file is mirrored, tracked preview files 
   }
 });
 
+test("house notes from Grease are on the house and fine-print pages", () => {
+  const out = mkdtempSync(path.join(tmpdir(), "davenport-site-"));
+  try {
+    execFileSync(process.execPath, [path.join(root, "scripts/build-site.mjs"), out], { stdio: "pipe" });
+    const pages = [
+      "index.html",
+      "practical/index.html",
+      "preview/index.html",
+      "preview/practical/index.html",
+    ];
+    for (const file of pages) {
+      const html = readFileSync(path.join(out, file), "utf8");
+      assert.match(html, /id="house-notes"/, file + " has house notes");
+      assert.match(html, /December 23, 2026/, file + " dates Grease's note");
+      assert.match(html, /\$10/, file + " lists the extra-car fee");
+      assert.match(html, /\$40/, file + " lists pool and spa heat");
+      assert.match(html, /\$25/, file + " lists spa-only heat");
+      assert.match(html, /\$100/, file + " lists the BBQ rental");
+      assert.match(html, /Evans/, file + " keeps the overflow parking example");
+    }
+    const home = readFileSync(path.join(out, "index.html"), "utf8");
+    assert.match(home, /before we arrive/);
+    assert.match(home, /card-grid three/);
+    const fine = readFileSync(path.join(out, "practical/index.html"), "utf8");
+    assert.match(fine, /4 vehicles are included/);
+    assert.match(fine, /cannot be changed once the group is there/);
+    for (const file of ["practical/index.txt", "preview/practical/index.txt", "index.txt", "preview/index.txt"]) {
+      for (const line of readFileSync(path.join(out, file), "utf8").split("\n")) {
+        const cut = line.indexOf(":");
+        if (cut < 1) continue;
+        const rest = line.slice(cut + 1);
+        if (rest.startsWith("[") || rest.startsWith("{")) JSON.parse(rest);
+      }
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
 test("site images stay web sized", () => {
   const limit = 600 * 1024;
   const dir = path.join(root, "media");

@@ -5,10 +5,13 @@ export const LODGING_CENTS = 217_950;
 export const HEAT_PER_NIGHT_CENTS = 4_000;
 export const HEAT_NIGHTS = 4;
 export const HEAT_CENTS = HEAT_PER_NIGHT_CENTS * HEAT_NIGHTS;
-/** Listing text: spa-only heat. Not part of the shared toggle. */
+/** Grease, December 23, 2026: spa-only heat. Not part of the shared toggle. */
 export const SPA_ONLY_PER_NIGHT_CENTS = 2_500;
-/** Listing text: optional grill fee. Not part of the inferred lodging total. */
+/** Grease, December 23, 2026: optional grill fee. Not part of the inferred lodging total. */
 export const BBQ_STAY_CENTS = 10_000;
+/** Grease, December 23, 2026: extra cars past the four included vehicles. Not part of the lodging split. */
+export const EXTRA_CAR_PER_DAY_CENTS = 1_000;
+export const INCLUDED_VEHICLES = 4;
 
 /** Figures copied from the organizer's message for 7–10 people. */
 export const SCREENSHOT_LODGING: Record<number, number> = {
