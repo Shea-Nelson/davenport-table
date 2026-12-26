@@ -11,8 +11,8 @@ test("games page keeps the requested section after the real page hydrates", asyn
   symlinkSync(process.cwd(), path.join(root, "davenport-table"));
   const site = spawn("python3", ["-m", "http.server", String(sitePort), "--bind", "127.0.0.1"], { cwd: root, stdio: "ignore" });
   const chrome = spawn("/usr/bin/google-chrome", [
-    "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-    "--remote-debugging-port=9261", "--user-data-dir=/tmp/chrome-games-board", "about:blank",
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars",
+    "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=9261", "--user-data-dir=/tmp/chrome-games-board", "about:blank",
   ], { stdio: "ignore" });
   try {
     const page = await openPage();
@@ -64,8 +64,8 @@ test("requests page labels dataset counts, expansions, and open-ended Hot Streak
   symlinkSync(process.cwd(), path.join(root, "davenport-table"));
   const site = spawn("python3", ["-m", "http.server", String(sitePort), "--bind", "127.0.0.1"], { cwd: root, stdio: "ignore" });
   const chrome = spawn("/usr/bin/google-chrome", [
-    "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-    "--remote-debugging-port=9262", "--user-data-dir=/tmp/chrome-player-labels", "about:blank",
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars",
+    "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=9262", "--user-data-dir=/tmp/chrome-player-labels", "about:blank",
   ], { stdio: "ignore" });
   try {
     const page = await openPage(9262);
@@ -195,12 +195,12 @@ window.fetch = function (url, opts) {
 async function openPage(port = 9261) {
   const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
   let version: { webSocketDebuggerUrl: string } | null = null;
-  for (let i = 0; i < 40 && !version; i += 1) {
+  for (let i = 0; i < 120 && !version; i += 1) {
     try {
       const response = await fetch(`http://127.0.0.1:${port}/json/version`);
       if (response.ok) version = await response.json() as { webSocketDebuggerUrl: string };
     } catch { /* chrome still starting */ }
-    if (!version) await sleep(150);
+    if (!version) await sleep(250);
   }
   if (!version) throw new Error("Chrome did not start");
   const ws = new WebSocket(version.webSocketDebuggerUrl);
