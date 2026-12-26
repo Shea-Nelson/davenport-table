@@ -22,6 +22,9 @@ test("the published site holds the pages and leaves out tests, Worker source and
     for (const file of ["index.html", "404.html", "retreat-config.js", "games-board.js", "v2/site-v2.css", "collections/owned.json", ".nojekyll"]) {
       assert.ok(existsSync(path.join(out, file)), file + " is published");
     }
+    for (const file of ["file.svg", "globe.svg", "preview/file.svg", "preview/globe.svg"]) {
+      assert.ok(!existsSync(path.join(out, file)), file + " stays out of the site");
+    }
     const files = list(out);
     for (const file of files) {
       assert.doesNotMatch(file, /^(tests|worker|lib|schema|types|deploy|scripts|node_modules|\.github|\.git)\//, file + " stays out of the site");
@@ -32,19 +35,26 @@ test("the published site holds the pages and leaves out tests, Worker source and
   }
 });
 
-test("preview/ is generated: every site file is mirrored, tracked preview files win, media is linked", () => {
+test("preview/ is generated: every site file is mirrored, links are rebased, media is linked", () => {
   const out = mkdtempSync(path.join(tmpdir(), "davenport-site-"));
   try {
     execFileSync(process.execPath, [path.join(root, "scripts/build-site.mjs"), out], { stdio: "pipe" });
-    // Files that are byte-identical to the root copy are not stored in git; the build still publishes them.
-    for (const file of ["_next/static/media/poppins-latin-400.woff2", "v2/die.svg", "icons/icon-192.png", "collections/owned.json"]) {
+    // Duplicate compiled copies are not stored in git; the build still publishes them.
+    for (const file of ["_next/static/media/poppins-latin-400.woff2", "v2/die.svg", "icons/icon-192.png", "collections/owned.json", "index.html", "_next/static/chunks/00cldrm49lulw.js"]) {
       assert.ok(existsSync(path.join(out, "preview", file)), "preview/" + file + " is generated");
       assert.ok(!existsSync(path.join(root, "preview", file)), "preview/" + file + " is not stored in git");
     }
-    // Rebased pages come from the tracked preview/ folder and keep the preview base path.
+    const live = readFileSync(path.join(out, "index.html"), "utf8");
+    assert.match(live, /\/davenport-table\//);
+    assert.doesNotMatch(live, /\/davenport-table\/preview\//);
     const home = readFileSync(path.join(out, "preview/index.html"), "utf8");
     assert.match(home, /\/davenport-table\/preview\//);
-    assert.equal(home, readFileSync(path.join(root, "preview/index.html"), "utf8"));
+    assert.doesNotMatch(home, /\/davenport-table\/(?!preview)/);
+    const previewConfig = readFileSync(path.join(out, "preview/retreat-config.js"), "utf8");
+    assert.match(previewConfig, /https:\/\/davenport-table-api\.shea-nelson\.workers\.dev/);
+    assert.match(previewConfig, /\/davenport-table\/preview\/requests\//);
+    const previewChunk = readFileSync(path.join(out, "preview/_next/static/chunks/00cldrm49lulw.js"), "utf8");
+    assert.match(previewChunk, /`\/davenport-table\/preview\$\{e\}`/);
     const media = path.join(out, "preview/media");
     assert.ok(lstatSync(media).isSymbolicLink());
     assert.equal(readlinkSync(media), "../media");

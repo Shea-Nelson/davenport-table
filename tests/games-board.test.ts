@@ -24,7 +24,7 @@ test("games page keeps the requested section after the real page hydrates", asyn
     await new Promise((resolve) => setTimeout(resolve, 6500));
     const shea = await page.eval(snapshot);
     assert.equal(shea.connected, true);
-    assert.equal(shea.total, "3 games being brought");
+    assert.equal(shea.total, "3 games we're bringing");
     assert.deepEqual(shea.counts, { Shea: "2", Grease: "0", Mel: "0", Shaun: "1" });
     assert.equal(shea.titles.includes("Both Declined"), false);
     assert.deepEqual(shea.buttons["Captain Sonar"], ["Bring it", "Decline"]);
@@ -32,13 +32,13 @@ test("games page keeps the requested section after the real page hydrates", asyn
     assert.deepEqual(shea.buttons["Only Grease Owns"], []);
     assert.match(shea.waiting["Tales from the Red Dragon Inn"], /Still waiting on Shea/);
     assert.match(shea.waiting["Only Grease Owns"], /Still waiting on Grease/);
-    const shelf = await page.eval("document.getElementById('shelf-cards').innerText");
+    const shelf = await page.eval("document.getElementById('shelf-cards').textContent");
     assert.match(shelf, /Captain Sonar/);
     assert.match(shelf, /2–8/);
     assert.match(shelf, /Best 8/);
     assert.match(shelf, /Best with a referee/);
     await page.eval("document.querySelector('#gb-plays button[data-v=\"4\"]').click()");
-    await waitFor(page, "!document.getElementById('shelf-cards').innerText.includes('Another Shea') && document.getElementById('shelf-cards').innerText.includes('Captain Sonar')");
+    await waitFor(page, "!document.getElementById('shelf-cards').textContent.includes('Another Shea') && document.getElementById('shelf-cards').textContent.includes('Captain Sonar')");
     await page.eval("document.querySelector('#requested-list article h3').parentElement.querySelector('button').click()");
     await waitFor(page, "sessionStorage.getItem('fixture-post')");
     const posted = await page.eval("JSON.parse(sessionStorage.getItem('fixture-post'))");
@@ -47,7 +47,7 @@ test("games page keeps the requested section after the real page hydrates", asyn
 
     await page.send("Page.addScriptToEvaluateOnNewDocument", { source: "sessionStorage.setItem('fixture-who','Mel'); sessionStorage.setItem('retreat-edit-code','fixture.mel');" });
     await page.send("Page.navigate", { url: target });
-    await waitFor(page, "document.getElementById('requested-heading') && document.getElementById('requested-heading').isConnected && document.body.innerText.includes('Requested by')");
+    await waitFor(page, "document.getElementById('requested-heading') && document.getElementById('requested-heading').isConnected && document.body.textContent.includes('Requested by')");
     const mel = await page.eval(snapshot);
     assert.equal(mel.connected, true);
     assert.equal(mel.buttonCount, 0);

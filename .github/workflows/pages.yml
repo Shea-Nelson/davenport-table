@@ -29,6 +29,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Worker tests (a failure stops the publish)
         run: npm run test:worker
+      - name: Browser tests
+        run: npm run test:browser
       - name: Site build tests
         run: npm run test:site
       - name: Build the site folder (site files only, preview generated)

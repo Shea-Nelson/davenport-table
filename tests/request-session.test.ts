@@ -136,9 +136,14 @@ async function openPage() {
 }
 
 async function waitFor(page: { eval: (expression: string) => Promise<unknown> }, expression: string) {
+  let last = "";
   for (let i = 0; i < 40; i += 1) {
-    if (await page.eval(expression)) return;
+    try {
+      if (await page.eval(expression)) return;
+    } catch (error) {
+      last = error instanceof Error ? error.message : String(error);
+    }
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  throw new Error(`Timed out waiting for ${expression}`);
+  throw new Error(`Timed out waiting for ${expression}${last ? ". Last: " + last : ""}`);
 }
