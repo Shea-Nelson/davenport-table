@@ -2115,7 +2115,26 @@
         "maxPlay": 60,
         "weight": 2.02,
         "year": 2019,
-        "image": "/davenport-table/media/games/covers/282524.jpg"
+        "image": "/davenport-table/media/games/covers/282524.jpg",
+        "details": {
+          "description": "A cooperative game in which players work together to defeat classic Universal monsters, each of which requires a different strategy. Everyone wins if all the monsters are defeated, and loses if terror gets too high or the monster deck runs out.",
+          "age": "10+",
+          "designers": "Prospero Hall, Peter Lee",
+          "publisher": "Ravensburger AG",
+          "categories": "Horror, Movies / TV / Radio theme",
+          "links": [
+            {
+              "label": "Rules: Horrified: Universal Monsters instructions download (Ravensburger)",
+              "url": "https://www.ravensburger.co.uk/en-GB/products/games/strategy-games/horrified-universal-monsters-26827",
+              "verified": false
+            },
+            {
+              "label": "How to play: Horrified - How To Play",
+              "url": "https://www.youtube.com/watch?v=p4fB42w15Tw",
+              "verified": true
+            }
+          ]
+        }
       },
       "_players": {
         "min": 1,
@@ -2135,7 +2154,26 @@
         "maxPlay": 120,
         "weight": 3.01,
         "year": 2014,
-        "image": "/davenport-table/media/games/covers/150376.jpg"
+        "image": "/davenport-table/media/games/covers/150376.jpg",
+        "details": {
+          "description": "A semi-cooperative survival game in which players lead survivors through a harsh winter during a zombie outbreak. The colony shares a common goal, but each player also has a secret objective that may conflict with it.",
+          "age": "13+",
+          "designers": "Jonathan Gilmour-Long, Isaac Vega",
+          "publisher": "Plaid Hat Games",
+          "categories": "Bluffing, Deduction, Horror, Science Fiction, Zombies",
+          "links": [
+            {
+              "label": "Rules: Dead of Winter: A Crossroads Game rulebook (Plaid Hat Games)",
+              "url": "https://media.plaidhatgames.com/old_images/games/dead-of-winter/rules.pdf",
+              "verified": true
+            },
+            {
+              "label": "How to play: Dead Of Winter - How To Play",
+              "url": "https://www.youtube.com/watch?v=6la-2F6EtyM",
+              "verified": true
+            }
+          ]
+        }
       },
       "_players": {
         "min": 2,
