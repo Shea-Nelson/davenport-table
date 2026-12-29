@@ -1,5 +1,5 @@
 {
-  "note": "YouTube how-to-play videos for the shelf. Each URL was checked with YouTube oEmbed on December 8, 2026. Keys are the shelf titles. 'label' is the short game name used in the link text '<label> How To Play'. Where the teaching starts partway into a video, the link carries a &t=<seconds>s start time (The Dealer at 1:01, Sunken Sailor at 28:15).",
+  "note": "YouTube how-to-play videos for the shelf. Each URL was checked with YouTube oEmbed on December 8, 2026. Keys are the shelf titles. 'label' is the short game name used in the link text '<label> How To Play'. Where the teaching starts partway into a video, the link carries a &t=<seconds>s start time (The Dealer at 1:01, Sunken Sailor at 28:15). Take Time, Monopoly Deal, Berry Cherry Parrot Punch, Horrified, and Dead of Winter were added and checked with YouTube oEmbed on December 29, 2026.",
   "games": {
     "Captain Sonar": {
       "label": "Captain Sonar",
@@ -96,6 +96,36 @@
       "url": "https://www.youtube.com/watch?v=XrEbKXSbSR4&t=1695s",
       "videoTitle": "Top 20 Party Games You NEED for Game Night (20–11)",
       "channel": "Board Game Journey"
+    },
+    "Take Time": {
+      "label": "Take Time",
+      "url": "https://www.youtube.com/watch?v=esC4r5IDgxI",
+      "videoTitle": "Take Time - How to Play. Complete, Concise, Clear Board Game Tutorial (Skip the Rulebook)",
+      "channel": "Meeple University"
+    },
+    "Monopoly Deal": {
+      "label": "Monopoly Deal",
+      "url": "https://www.youtube.com/watch?v=Gc0XrTjmCV8",
+      "videoTitle": "How to Play Monopoly Deal",
+      "channel": "Triple S Games"
+    },
+    "Berry Cherry Parrot Punch": {
+      "label": "Berry Cherry Parrot Punch",
+      "url": "https://www.youtube.com/watch?v=TedgThQC8-4",
+      "videoTitle": "How to Play: Berry Cherry Parrot Punch",
+      "channel": "Exploding Kittens"
+    },
+    "Horrified": {
+      "label": "Horrified",
+      "url": "https://www.youtube.com/watch?v=p4fB42w15Tw",
+      "videoTitle": "Horrified - How To Play",
+      "channel": "Watch It Played"
+    },
+    "Dead of Winter A Crossroads Game": {
+      "label": "Dead of Winter",
+      "url": "https://www.youtube.com/watch?v=6la-2F6EtyM",
+      "videoTitle": "Dead Of Winter - How To Play",
+      "channel": "Watch It Played"
     }
   }
 }

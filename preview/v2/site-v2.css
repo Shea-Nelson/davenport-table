@@ -777,7 +777,7 @@ html { background: var(--paper) !important; }
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 { animation: v2-sheen 2.4s ease-out .3s 1 both !important; }
 }
-/* 484 owned-game cards: let the browser skip offscreen layout and paint */
+/* 487 owned-game cards: let the browser skip offscreen layout and paint */
 body.dt-shelf-page .dt-grid > .dt-card { content-visibility: auto; contain-intrinsic-size: auto 520px; }
 
 /* ===== R10: final polish ===== */

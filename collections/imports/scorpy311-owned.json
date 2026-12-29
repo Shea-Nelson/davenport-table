@@ -1,12 +1,12 @@
 {
   "metadata": {
     "source": "https://boardgamegeek.com/collection/user/Scorpy311?own=1&subtype=boardgame&ff=1",
-    "displayedTotal": 114,
+    "displayedTotal": 117,
     "pageCoverage": [
       "1–113 of 113 (Page 1)"
     ],
-    "count": 114,
-    "note": "Agricola: Special Edition (BGG 440147) was added Nov 18, 2026 from the received box; it was not on the Nov 7, 2026 public BGG collection scrape and is not yet confirmed on the live BGG collection."
+    "count": 117,
+    "note": "Take Time (BGG 440540), Monopoly Deal (BGG 40398, listed on BGG as Monopoly Deal Card Game), and Berry Cherry Parrot Punch (BGG 478265) were received for Christmas and are confirmed on the Dec 29, 2026 public BGG collection. Agricola: Special Edition (BGG 440147) is also confirmed there."
   },
   "items": [
     {
@@ -691,6 +691,24 @@
       "title": "Agricola: Special Edition",
       "url": "https://boardgamegeek.com/boardgame/440147/agricola-special-edition",
       "id": "440147",
+      "owner": "Scorpy311"
+    },
+    {
+      "title": "Take Time",
+      "url": "https://boardgamegeek.com/boardgame/440540/take-time",
+      "id": "440540",
+      "owner": "Scorpy311"
+    },
+    {
+      "title": "Monopoly Deal",
+      "url": "https://boardgamegeek.com/boardgame/40398/monopoly-deal-card-game",
+      "id": "40398",
+      "owner": "Scorpy311"
+    },
+    {
+      "title": "Berry Cherry Parrot Punch",
+      "url": "https://boardgamegeek.com/boardgame/478265/berry-cherry-parrot-punch",
+      "id": "478265",
       "owner": "Scorpy311"
     }
   ]

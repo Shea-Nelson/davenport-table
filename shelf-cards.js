@@ -17,6 +17,7 @@
   var cleaned = {};
   var byId = {};
   var titleCovers = {};
+  var bringListOnly = {};
 
   function norm(value) {
     return String(value || "").toLowerCase().replace(/\s*\([^)]*\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
@@ -66,6 +67,8 @@
       result.maxPlay = facts.maxPlay == null ? null : facts.maxPlay;
       result.weight = facts.weight == null ? null : facts.weight;
       result.year = facts.year == null ? null : facts.year;
+      result.yearMissing = facts.yearUnverified === true;
+      result.details = facts.details || null;
       result.image = facts.image || null;
       result.coverType = facts.coverType || (facts.image ? "box" : null);
     }
@@ -306,12 +309,50 @@
     weight.textContent = item.weight == null ? "Weight not verified" : "Weight " + item.weight.toFixed(1) + "/5";
     meta.appendChild(time);
     meta.appendChild(weight);
+    if (item.yearMissing) {
+      var noYear = document.createElement("span");
+      noYear.textContent = "Year not verified";
+      meta.appendChild(noYear);
+    }
     if (item.year) {
       var year = document.createElement("span");
       year.textContent = String(item.year);
       meta.appendChild(year);
     }
     body.appendChild(meta);
+    var extraDetails = options.model && options.model.details;
+    if (extraDetails) {
+      var details = document.createElement("details");
+      details.className = "dt-card__details";
+      var summary = document.createElement("summary");
+      summary.textContent = "More about " + options.title;
+      details.appendChild(summary);
+      [
+        ["Description", extraDetails.description],
+        ["Age", extraDetails.age],
+        ["Designer", extraDetails.designers],
+        ["Publisher", extraDetails.publisher],
+        ["Categories", extraDetails.categories]
+      ].forEach(function (pair) {
+        var p = document.createElement("p");
+        p.className = "hint";
+        p.textContent = pair[0] + ": " + (pair[1] || "Not verified");
+        details.appendChild(p);
+      });
+      (extraDetails.links || []).forEach(function (item) {
+        if (!item || !/^https:\/\//.test(item.url)) return;
+        var p = document.createElement("p");
+        p.className = "hint";
+        var a = document.createElement("a");
+        a.href = item.url;
+        a.rel = "noopener noreferrer";
+        a.textContent = item.label;
+        p.appendChild(a);
+        if (item.verified === false) p.appendChild(document.createTextNode(" (Not verified)"));
+        details.appendChild(p);
+      });
+      body.appendChild(details);
+    }
     if (options.actions) {
       var actions = document.createElement("div");
       actions.className = "dt-card__actions";
@@ -354,6 +395,7 @@
     return "";
   }
   function shelfModel(title, match) {
+    if (!match && Object.prototype.hasOwnProperty.call(bringListOnly, title)) match = bringListOnly[title];
     var item = model(match);
     var shelfToken = editionToken(title);
     var catalogToken = match ? editionToken(match.title) : "";
@@ -372,6 +414,7 @@
     ]).then(function (parts) {
       var doc = parts[1] || {};
       titleCovers = doc.titleCovers || {};
+      bringListOnly = doc.bringListOnly || {};
       return { players: (parts[0] && parts[0].games) || {}, facts: doc.games || {} };
     });
   }
