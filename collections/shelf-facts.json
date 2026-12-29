@@ -290,6 +290,33 @@
       "year": 2008,
       "image": "/davenport-table/media/games/covers/39856.jpg"
     },
+    "40398": {
+      "best": "4",
+      "minPlay": 15,
+      "maxPlay": 15,
+      "weight": 1.31,
+      "year": 2008,
+      "image": "/davenport-table/media/games/covers/40398.jpg",
+      "details": {
+        "description": "A fast property card game. Players collect property sets, charge rent, and use action cards to take cards from others; the first to collect three full property sets of different colors wins.",
+        "age": "8+",
+        "designers": "Katharine Chapman",
+        "publisher": "Hasbro",
+        "categories": "Card Game, Economic",
+        "links": [
+          {
+            "label": "Rules: Monopoly Deal Card Game official instructions (Hasbro)",
+            "url": "https://instructions.hasbro.com/en-us/instruction/monopoly-deal-card-game",
+            "verified": true
+          },
+          {
+            "label": "How to play: How to Play Monopoly Deal",
+            "url": "https://www.youtube.com/watch?v=Gc0XrTjmCV8",
+            "verified": true
+          }
+        ]
+      }
+    },
     "40692": {
       "image": "/davenport-table/media/games/covers/40692.jpg"
     },
@@ -1911,6 +1938,33 @@
       "year": 2025,
       "image": "/davenport-table/media/games/covers/440509.jpg"
     },
+    "440540": {
+      "best": "3-4",
+      "minPlay": 30,
+      "maxPlay": 30,
+      "weight": 1.79,
+      "year": 2025,
+      "image": "/davenport-table/media/games/covers/440540.jpg",
+      "details": {
+        "description": "A cooperative card game with limited communication. Players secretly place numbered cards around a clock and try to meet each level's conditions together.",
+        "age": "10+",
+        "designers": "Alexi Piovesan, Julien Prothière",
+        "publisher": "Libellud",
+        "categories": "Card Game, Puzzle",
+        "links": [
+          {
+            "label": "Rules: Take Time rules resources (Libellud)",
+            "url": "https://www.libellud.com/en/resources/take-time/",
+            "verified": false
+          },
+          {
+            "label": "How to play: Take Time - How to Play. Complete, Concise, Clear Board Game Tutorial (Skip the Rulebook)",
+            "url": "https://www.youtube.com/watch?v=esC4r5IDgxI",
+            "verified": true
+          }
+        ]
+      }
+    },
     "441706": {
       "best": "3-5",
       "minPlay": 45,
@@ -2002,6 +2056,31 @@
       "weight": 2.0,
       "year": 2026,
       "image": "/davenport-table/media/games/covers/472022.jpg"
+    },
+    "478265": {
+      "minPlay": 10,
+      "maxPlay": 10,
+      "image": "/davenport-table/media/games/covers/478265.jpg",
+      "yearUnverified": true,
+      "details": {
+        "description": "A fast-paced party card game. Players flip cards and shout matching colors or objects, remembering the cards in the discard pile.",
+        "age": "8+",
+        "designers": null,
+        "publisher": "Exploding Kittens",
+        "categories": "Action / Dexterity, Card Game, Party Game",
+        "links": [
+          {
+            "label": "Rules: Berry Cherry Parrot Punch instructions (Exploding Kittens)",
+            "url": "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/BCPP-CORE_Instructions_15JAN2026_Web.pdf?v=1784578908",
+            "verified": true
+          },
+          {
+            "label": "How to play: How to Play: Berry Cherry Parrot Punch",
+            "url": "https://www.youtube.com/watch?v=TedgThQC8-4",
+            "verified": true
+          }
+        ]
+      }
     }
   },
   "titleCovers": {
@@ -2023,6 +2102,48 @@
       "coverType": "box",
       "coverNote": "BoardGameGeek version image for product F3148, English edition 2021. The box is labeled 2nd Edition.",
       "coverSource": "https://boardgamegeek.com/boardgameversion/625258"
+    }
+  },
+  "bringListOnly": {
+    "Horrified": {
+      "bggId": 282524,
+      "title": "Horrified",
+      "url": "https://boardgamegeek.com/boardgame/282524/horrified",
+      "_facts": {
+        "best": "3",
+        "minPlay": 60,
+        "maxPlay": 60,
+        "weight": 2.02,
+        "year": 2019,
+        "image": "/davenport-table/media/games/covers/282524.jpg"
+      },
+      "_players": {
+        "min": 1,
+        "max": 5,
+        "basis": "dataset",
+        "source": "https://boardgamegeek.com/boardgame/282524/horrified",
+        "license": "BGG terms"
+      }
+    },
+    "Dead of Winter A Crossroads Game": {
+      "bggId": 150376,
+      "title": "Dead of Winter A Crossroads Game",
+      "url": "https://boardgamegeek.com/boardgame/150376/dead-of-winter-a-crossroads-game",
+      "_facts": {
+        "best": "4",
+        "minPlay": 60,
+        "maxPlay": 120,
+        "weight": 3.01,
+        "year": 2014,
+        "image": "/davenport-table/media/games/covers/150376.jpg"
+      },
+      "_players": {
+        "min": 2,
+        "max": 5,
+        "basis": "dataset",
+        "source": "https://boardgamegeek.com/boardgame/150376/dead-of-winter-a-crossroads-game",
+        "license": "BGG terms"
+      }
     }
   }
 }

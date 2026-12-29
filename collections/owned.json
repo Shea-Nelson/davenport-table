@@ -1,20 +1,21 @@
 {
   "schema": "davenport-owned-collections/1",
-  "rawRows": 502,
-  "uniqueGames": 484,
+  "rawRows": 505,
+  "uniqueGames": 487,
   "ownedByBoth": 17,
   "snapshots": [
     {
       "owner": "Shea",
       "bggUsername": "Scorpy311",
       "sourceUrl": "https://boardgamegeek.com/collection/user/Scorpy311?own=1&subtype=boardgame&ff=1",
-      "displayedTotal": 114,
-      "rawRows": 114,
-      "uniqueIds": 114,
+      "displayedTotal": 117,
+      "rawRows": 117,
+      "uniqueIds": 117,
       "duplicateExtraRows": 0,
       "duplicateBggIds": [],
-      "fetchedAt": "2026-11-07T14:14:00-05:00",
-      "note": "about 2:14 p.m. Eastern on Nov 7, 2026. Public owned page. No ratings and no private comments. Agricola: Special Edition (BGG 440147) was added Nov 18, 2026 from the received box; it was not on the Nov 7, 2026 public BGG collection scrape and is not yet confirmed on the live BGG collection."
+      "fetchedAt": "2026-12-29T10:43:12-05:00",
+      "note": "10:43 am Eastern on Dec 29, 2026. Public owned page. No ratings and no private comments. 117 entries. Earlier stored title for Snailed It! retained its edition suffix; BGG now lists it as Snailed It! Take Time (BGG 440540), Monopoly Deal (BGG 40398, listed on BGG as Monopoly Deal Card Game), and Berry Cherry Parrot Punch (BGG 478265) were received for Christmas and are confirmed on the Dec 29, 2026 public BGG collection. Agricola: Special Edition (BGG 440147) is also confirmed there.",
+      "recheckedAt": "2026-12-29T10:43:12-05:00"
     },
     {
       "owner": "Grease",
@@ -27,8 +28,9 @@
       "duplicateBggIds": [
         23049
       ],
-      "fetchedAt": "2026-11-07T14:12:00-05:00",
-      "note": "about 2:12 p.m. Eastern on Nov 7, 2026. Public owned page. No ratings and no private comments."
+      "fetchedAt": "2026-12-29T10:43:12-05:00",
+      "note": "10:43 am Eastern on Dec 29, 2026. Public owned page. No ratings and no private comments. Both pages rechecked: 388 entries, unchanged since Nov 7, 2026.",
+      "recheckedAt": "2026-12-29T10:43:12-05:00"
     }
   ],
   "games": [
@@ -355,6 +357,15 @@
       "isExpansion": true,
       "owners": [
         "Grease"
+      ]
+    },
+    {
+      "bggId": 478265,
+      "title": "Berry Cherry Parrot Punch",
+      "url": "https://boardgamegeek.com/boardgame/478265/berry-cherry-parrot-punch",
+      "isExpansion": false,
+      "owners": [
+        "Shea"
       ]
     },
     {
@@ -2373,6 +2384,15 @@
       ]
     },
     {
+      "bggId": 40398,
+      "title": "Monopoly Deal",
+      "url": "https://boardgamegeek.com/boardgame/40398/monopoly-deal-card-game",
+      "isExpansion": false,
+      "owners": [
+        "Shea"
+      ]
+    },
+    {
       "bggId": 171090,
       "title": "Monopoly Junior: Disney Frozen",
       "url": "https://boardgamegeek.com/boardgame/171090/monopoly-junior-disney-frozen",
@@ -3445,6 +3465,15 @@
       "isExpansion": false,
       "owners": [
         "Grease"
+      ]
+    },
+    {
+      "bggId": 440540,
+      "title": "Take Time",
+      "url": "https://boardgamegeek.com/boardgame/440540/take-time",
+      "isExpansion": false,
+      "owners": [
+        "Shea"
       ]
     },
     {
